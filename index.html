@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一人公司副业平台</title>
+<style>
+:root {
+  --primary: #4F46E5;
+  --primary-dark: #4338CA;
+  --primary-light: #EEF2FF;
+  --accent: #F59E0B;
+  --accent-light: #FEF3C7;
+  --success: #10B981;
+  --danger: #EF4444;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --text-light: #64748B;
+  --border: #E2E8F0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+  --radius: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* 导航栏 */
+.navbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.95);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  gap: 32px;
+}
+.nav-logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.nav-logo span { font-size: 24px; }
+.nav-links {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+.nav-links a {
+  padding: 8px 16px;
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+.nav-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary-light); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text-light);
+}
+.btn-ghost:hover { background: var(--bg); color: var(--text); }
+.btn-accent {
+  background: var(--accent);
+  color: white;
+}
+.btn-accent:hover { background: #D97706; transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn-lg { padding: 12px 28px; font-size: 16px; border-radius: 10px; }
+.btn-sm { padding: 5px 12px; font-size: 13px; border-radius: 6px; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+/* 页面容器 */
+.page { display: none; }
+.page.active { display: block; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 60px 0; }
+
+/* 英雄区 */
+.hero {
+  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 50%, #C7D2FE 100%);
+  padding: 80px 0;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--primary);
+}
+.hero p {
+  font-size: 20px;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  margin-top: 48px;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat .num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.hero-stat .label {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* 分类卡片 */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.category-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.category-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+.category-card .icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+.category-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.category-card p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+.category-card .count {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 项目卡片 */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.3s;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.project-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.project-card .tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.tag-income { background: #DCFCE7; color: #166534; }
+.tag-model { background: var(--primary-light); color: var(--primary-dark); }
+.tag-difficulty { background: #FEF9C3; color: #854D0E; }
+
+.project-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.project-card .desc {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.project-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+.project-author .avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.project-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-light);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.action-btn:hover { background: var(--bg); color: var(--text); }
+.action-btn.liked { color: var(--danger); }
+.action-btn.liked svg { fill: var(--danger); }
+
+/* 项目详情页 */
+.detail-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 0;
+}
+.detail-header .container { display: flex; gap: 32px; align-items: flex-start; }
+.detail-content { flex: 1; }
+.detail-title {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+.detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.detail-tags .tag { font-size: 13px; padding: 4px 14px; }
+.detail-meta {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--text-light);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.detail-body {
+  padding: 40px 0;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+}
+.detail-main h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  margin-top: 32px;
+}
+.detail-main h2:first-child { margin-top: 0; }
+.detail-main p {
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.detail-main ul {
+  list-style: none;
+  margin-bottom: 16px;
+}
+.detail-main ul li {
+  padding: 8px 0;
+  color: var(--text-light);
+  padding-left: 20px;
+  position: relative;
+}
+.detail-main ul li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* 侧边栏 */
+.detail-sidebar {
+  position: sticky;
+  top: 88px;
+}
+.sidebar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.sidebar-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.author-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.author-info .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #818CF8);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.author-info .name { font-weight: 700; font-size: 15px; }
+.author-info .role { font-size: 13px; color: var(--text-light); }
+.like-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+}
+.like-box .count {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+}
+.like-box .label { font-size: 13px; color: var(--text-light); }
+
+/* 评论 */
+.comment-section { margin-top: 40px; }
+.comment-input-wrap {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.comment-input-wrap textarea {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.comment-input-wrap textarea:focus { border-color: var(--primary); }
+.comment-list { display: flex; flex-direction: column; gap: 16px; }
+.comment-item {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.comment-item .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.comment-body { flex: 1; }
+.comment-body .name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.comment-body .time { font-size: 12px; color: var(--text-light); margin-bottom: 8px; }
+.comment-body .text { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+.no-comment { text-align: center; padding: 40px; color: var(--text-light); }
+
+/* 发布页 */
+.publish-form {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+.form-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+.form-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.form-subtitle {
+  font-size: 15px;
+  color: var(--text-light);
+  margin-bottom: 32px;
+}
+.form-group { margin-bottom: 24px; }
+.form-group label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.form-group label span { color: var(--danger); font-weight: 400; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  background: white;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 140px; }
+.form-group small { display: block; margin-top: 6px; font-size: 13px; color: var(--text-light); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.tag-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag-option {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  background: white;
+}
+.tag-option:hover { border-color: var(--primary); color: var(--primary); }
+.tag-option.selected { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* 筛选栏 */
+.filter-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filter-bar input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.filter-bar input:focus { border-color: var(--primary); }
+.filter-bar select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  cursor: pointer;
+}
+.filter-bar select:focus { border-color: var(--primary); }
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-light);
+}
+.empty-state .icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+.empty-state h3 { font-size: 18px; color: var(--text); margin-bottom: 8px; }
+.empty-state p { font-size: 14px; margin-bottom: 24px; }
+
+/* 提示消息 */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--text);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 9999;
+  animation: slideIn 0.3s ease;
+  box-shadow: var(--shadow-lg);
+}
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 移动端 */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 16px; }
+  .hero-stats { gap: 24px; }
+  .hero-stat .num { font-size: 24px; }
+  .nav-links { display: none; }
+  .project-grid { grid-template-columns: 1fr; }
+  .detail-body { grid-template-columns: 1fr; }
+  .detail-sidebar { position: static; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-card { padding: 24px; }
+  .filter-bar { flex-direction: column; }
+  .filter-bar input, .filter-bar select { width: 100%; }
+  .container { padding: 0 16px; }
+  .hero { padding: 48px 0; }
+}
+
+/* 背景装饰 */
+.page-bg {
+  background: linear-gradient(180deg, #EEF2FF 0%, var(--bg) 300px);
+  min-height: calc(100vh - 64px);
+}
+
+/* 段落 */
+.lead-text { font-size: 16px; color: var(--text-light); line-height: 1.8; margin-bottom: 32px; }
+
+/* 标签页 */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 32px;
+  width: fit-content;
+}
+.tab-btn {
+  padding: 8px 20px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+/* 页面标题区 */
+.page-header {
+  padding: 48px 0 0;
+}
+.page-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.page-header p {
+  font-size: 16px;
+  color: var(--text-light);
+}
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="navigate('home'); return false;">
+      <span>💼</span> 一人公司
+    </a>
+    <div class="nav-links">
+      <a onclick="navigate('home')" id="nav-home" class="active">首页</a>
+      <a onclick="navigate('projects')" id="nav-projects">项目广场</a>
+      <a onclick="navigate('publish')" id="nav-publish">发布项目</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-primary" onclick="navigate('publish')">
+        <span>＋</span> 发布项目
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- 首页 -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="container">
+      <h1>一人公司，<em>开启你的副业之路</em></h1>
+      <p>发现最适合自己的副业方向，学习真实案例，分享你的项目经验。<br>在这里，每个人都能成为自己的 CEO。</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-lg" onclick="navigate('projects')">探索项目</button>
+        <button class="btn btn-outline btn-lg" onclick="navigate('publish')">发布我的项目</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" id="stat-projects">0</div>
+          <div class="label">已发布项目</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" id="stat-users">0</div>
+          <div class="label">社区成员</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" id="stat-comments">0</div>
+          <div class="label">互动评论</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <h2 style="font-size:28px;font-weight:800;margin-bottom:8px;text-align:center;">一人公司能做什么？</h2>
+      <p style="text-align:center;color:var(--text-light);font-size:16px;margin-bottom:0;">选择适合你的副业方向，开启自由职业之路</p>
+      <div class="category-grid" id="category-grid"></div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0;">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <h2 style="font-size:28px;font-weight:800;">🔥 热门项目</h2>
+        <button class="btn btn-ghost" onclick="navigate('projects')">查看全部 →</button>
+      </div>
+      <div class="project-grid" id="hot-projects"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 项目广场 -->
+<div id="page-projects" class="page">
+  <div class="page-bg">
+    <div class="container">
+      <div class="page-header">
+        <h1>项目广场</h1>
+        <p>发现一人公司的真实项目案例，获取灵感</p>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="搜索项目名称..." oninput="filterProjects()">
+        <select id="category-filter" onchange="filterProjects()">
+          <option value="">全部分类</option>
+        </select>
+        <select id="sort-filter" onchange="filterProjects()">
+          <option value="newest">最新发布</option>
+          <option value="likes">最多点赞</option>
+          <option value="comments">最多评论</option>
+        </select>
+      </div>
+      <div class="project-grid" id="projects-list"></div>
+    </div>
+    <div style="height:60px"></div>
+  </div>
+</div>
+
+<!-- 项目详情 -->
+<div id="page-detail" class="page">
+  <div class="page-bg">
+    <div class="detail-header">
+      <div class="container">
+        <div class="detail-content">
+          <div class="detail-tags" id="detail-tags"></div>
+          <h1 class="detail-title" id="detail-title"></h1>
+          <div class="detail-meta" id="detail-meta"></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="detail-body">
+        <div class="detail-main" id="detail-main"></div>
+        <div class="detail-sidebar">
+          <div class="sidebar-card">
+            <h3>关于作者</h3>
+            <div class="author-info">
+              <div class="avatar" id="author-avatar"></div>
+              <div>
+                <div class="name" id="author-name"></div>
+                <div class="role">一人公司创始人</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="showPublish()" style="width:100%">
+              发布类似项目
+            </button>
+          </div>
+          <div class="sidebar-card">
+            <h3>项目数据</h3>
+            <div class="like-box">
+              <div>
+                <div class="count" id="detail-likes">0</div>
+                <div class="label">获赞数</div>
+              </div>
+              <button class="btn btn-accent" id="like-btn" onclick="toggleLike()" style="flex:1">
+                <span>❤️</span> 点赞
+              </button>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h3>项目信息</h3>
+            <div id="detail-info"></div>
+          </div>
+        </div>
+      </div>
+      <div class="comment-section">
+        <h2 style="font-size:20px;font-weight:700;margin-bottom:16px;">💬 交流区</h2>
+        <div class="comment-input-wrap">
+          <textarea id="comment-input" placeholder="写下你的想法或问题..."></textarea>
+          <button class="btn btn-primary" onclick="addComment()" style="align-self:flex-end">发表评论</button>
+        </div>
+        <div class="comment-list" id="comment-list"></div>
+      </div>
+      <div style="height:60px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 发布项目 -->
+<div id="page-publish" class="page">
+  <div class="page-bg">
+    <div class="container">
+      <div class="page-header">
+        <h1>发布项目</h1>
+        <p>分享你的一人公司项目，帮助更多人找到方向</p>
+      </div>
+      <div class="publish-form">
+        <div class="form-card">
+          <h2 class="form-title">📝 项目基本信息</h2>
+          <p class="form-subtitle">填写你的副业项目详情，让更多人了解你的经历</p>
+          <div class="form-group">
+            <label>项目名称 <span>*</span></label>
+            <input type="text" id="p-title" placeholder="例如：利用 AI 工具做小红书图文副业，月入 3000+">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>所属行业 <span>*</span></label>
+              <select id="p-category">
+                <option value="">选择行业分类</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>盈利模式 <span>*</span></label>
+              <select id="p-model">
+                <option value="">选择盈利模式</option>
+                <option>付费咨询</option>
+                <option>知识付费</option>
+                <option>电商销售</option>
+                <option>服务外包</option>
+                <option>广告变现</option>
+                <option>订阅会员</option>
+                <option>平台佣金</option>
+                <option>其他</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>预估月收入</label>
+              <select id="p-income">
+                <option value="0-1000">0 - 1,000 元</option>
+                <option value="1000-3000">1,000 - 3,000 元</option>
+                <option value="3000-5000" selected>3,000 - 5,000 元</option>
+                <option value="5000-10000">5,000 - 10,000 元</option>
+                <option value="10000-30000">10,000 - 30,000 元</option>
+                <option value="30000+">30,000 元以上</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>难度等级</label>
+              <select id="p-difficulty">
+                <option value="入门级">入门级</option>
+                <option value="初级" selected>初级</option>
+                <option value="中级">中级</option>
+                <option value="高级">高级</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>项目简介 <span>*</span></label>
+            <textarea id="p-desc" placeholder="简要描述这个项目是做什么的，适合什么人入手..."></textarea>
+            <small>建议 50-200 字，清晰说明项目的核心价值和适用人群</small>
+          </div>
+          <div class="form-group">
+            <label>详细介绍</label>
+            <textarea id="p-content" placeholder="详细描述：&#10;1. 项目背景和灵感来源&#10;2. 需要的技能和工具&#10;3. 具体操作步骤&#10;4. 盈利情况分享&#10;5. 注意事项和避坑指南"></textarea>
+          </div>
+          <div class="form-group">
+            <label>适合人群</label>
+            <input type="text" id="p-suitable" placeholder="例如：上班族、大学生、全职妈妈">
+          </div>
+          <div class="form-group">
+            <label>需要投入的成本</label>
+            <input type="text" id="p-cost" placeholder="例如：几乎为零，或 500 元以内">
+          </div>
+          <h2 style="font-size:20px;font-weight:700;margin-top:32px;margin-bottom:16px;">👤 关于你</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>你的昵称 <span>*</span></label>
+              <input type="text" id="p-author" placeholder="起个昵称">
+            </div>
+            <div class="form-group">
+              <label>联系方式（选填）</label>
+              <input type="text" id="p-contact" placeholder="微信号、邮箱等">
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:32px;">
+            <button class="btn btn-outline" onclick="navigate('projects')">取消</button>
+            <button class="btn btn-primary btn-lg" onclick="submitProject()">
+              <span>🚀</span> 发布项目
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== 数据层 ==========
+const CATEGORIES = [
+  { id: 'digital-marketing', icon: '📊', name: '数字营销', desc: '小红书、抖音、公众号运营，流量变现' },
+  { id: 'consulting', icon: '💡', name: '咨询服务', desc: '职业规划、心理咨询、法律财务顾问' },
+  { id: 'education', icon: '📚', name: '在线教育', desc: '知识付费、课程制作、技能培训' },
+  { id: 'content', icon: '✍️', name: '内容创作', desc: '写作投稿、短视频、自媒体博主' },
+  { id: 'tech', icon: '💻', name: '技术服务', desc: 'AI工具、软件开发、网站建设' },
+  { id: 'ecommerce', icon: '🛒', name: '电商销售', desc: '跨境电商、闲鱼无货源、选品代发' },
+  { id: 'design', icon: '🎨', name: '设计服务', desc: 'PPT制作、Logo设计、UI设计' },
+  { id: 'life', icon: '🌿', name: '生活方式', desc: '理财投资、民宿经营、宠物经济' },
+];
+
+const SAMPLE_PROJECTS = [
+  {
+    id: 1,
+    title: '利用 AI 工具做小红书图文副业，月入 5000+',
+    category: '内容创作',
+    model: '广告变现',
+    income: '3000-5000',
+    difficulty: '入门级',
+    author: '小林创业记',
+    authorInitial: '林',
+    avatarColor: '#4F46E5',
+    desc: '通过 AI 生成文案和图片，在小红书发布种草内容，积累粉丝后接广告变现。目前运营 3 个月，粉丝 8000+，每月稳定收入 5000 元左右。',
+    content: `**项目背景**
+我是去年底开始做的，当时只是想试试，没想到真的跑通了。
+
+**需要的工具**
+- ChatGPT / Kimi：生成文案
+- 稿定设计 / Canva：制作封面图
+- 小红书 App
+
+**具体操作步骤**
+1. 确定细分领域（我选的是职场干货）
+2. 用 AI 生成初稿，人工润色
+3. 制作精美封面图
+4. 发布时间：早上 8-9 点，晚上 8-10 点
+
+**盈利情况**
+- 粉丝 0→3000（1个月）：积累阶段
+- 粉丝 3000→8000（3个月）：开始有广告邀约
+- 目前月收入 5000-8000 元
+
+**注意事项**
+- 不要完全依赖 AI，要有个人特色
+- 选题比内容更重要
+- 坚持更新，不要断更`,
+    suitable: '上班族、大学生',
+    cost: '几乎为零',
+    likes: 234,
+    likedByUser: false,
+    views: 1580,
+    comments: [
+      { author: '小红薯001', text: '这个方法真的有效！我试了两周已经有 100 赞了', time: '2026-04-01' },
+      { author: '副业达人', text: '请问 AI 生成的文案会有重复吗？', time: '2026-04-02' },
+      { author: '小林创业记', text: '@副业达人 需要自己改写一下，添加个人经历会更有辨识度', time: '2026-04-02' },
+    ],
+    createdAt: '2026-03-15',
+  },
+  {
+    id: 2,
+    title: '跨境电商做亚马逊 FBM，月利润 1.5 万',
+    category: '电商销售',
+    model: '电商销售',
+    income: '10000-30000',
+    difficulty: '中级',
+    author: 'Jack的亚马逊之路',
+    authorInitial: 'J',
+    avatarColor: '#F59E0B',
+    desc: '通过亚马逊 FBM 无货源模式，从国内平台选品直接发货到国外客户。适合有英语基础、时间灵活的人。',
+    content: `**项目介绍**
+亚马逊 FBM 就是自己负责物流，不使用亚马逊仓库。我从去年开始做，目前每月利润稳定在 1-2 万元。
+
+**前期准备**
+- 注册亚马逊卖家账号（专业卖家月费 39.9 美元）
+- 注册速卖通/1688 账号用于采购
+- 准备一张支持外币的信用卡
+
+**选品技巧**
+- 避开红海类目（3C、服装）
+- 选择体积小、重量轻的产品
+- 参考亚马逊BSR榜单找灵感
+
+**操作流程**
+1. 选品（最重要！）
+2. 用 AI 翻译产品标题和描述
+3. 上架商品
+4. 等待订单
+5. 在速卖通下单并发货给买家
+
+**盈利情况**
+- 月订单量：80-120 单
+- 单均利润：100-150 元
+- 月利润：1-2 万元
+
+**避坑指南**
+- 不要卖侵权产品
+- 注意各国海关规定
+- 前期多学习少投入`,
+    suitable: '有英语基础、时间灵活者',
+    cost: '前期投入约 3000 元',
+    likes: 189,
+    likedByUser: false,
+    views: 2340,
+    comments: [
+      { author: '外贸小白', text: '请问英语不好能做吗？', time: '2026-03-28' },
+      { author: 'Jack的亚马逊之路', text: '@外贸小白 可以用 AI 翻译，基本没问题', time: '2026-03-28' },
+    ],
+    createdAt: '2026-03-20',
+  },
+  {
+    id: 4,
+    title: '用 Cursor AI 开发小程序，月流水 2 万',
+    category: '技术服务',
+    model: '付费咨询',
+    income: '10000-30000',
+    difficulty: '中级',
+    author: '程序员老王',
+    authorInitial: '王',
+    avatarColor: '#8B5CF6',
+    desc: '学习 Cursor AI 编程后，独立开发了一款记账小程序，上线微信小程序商店，目前月流水 2 万元。',
+    content: `**我的经历**
+做了 8 年后端开发，去年开始用 Cursor AI，真的改变了我的工作方式。
+
+**为什么做小程序**
+- 发现很多人有记账需求，但现有 App 太复杂
+- 用 Cursor AI 可以快速开发+上线
+- 微信生态流量大
+
+**开发过程**
+1. 用 Cursor 生成记账小程序基础代码
+2. 调试优化，修复 Bug
+3. 注册微信小程序账号
+4. 提交审核上线
+
+**盈利模式**
+- 免费版：基础记账功能
+- 会员版（9.9元/月）：数据统计、导出功能
+- 高级版（19.9元/月）：多账户、预算提醒
+
+**数据情况**
+- 注册用户：3000+
+- 付费率：3%
+- 月流水：1.5-2.5 万元
+
+**建议**
+- 不需要很厉害的编程能力，AI 帮你写代码
+- 选择高频、刚需的场景
+- 持续迭代优化`,
+    suitable: '有编程基础者',
+    cost: '认证费 300 元/年',
+    likes: 312,
+    likedByUser: false,
+    views: 3200,
+    comments: [
+      { author: '编程新手', text: 'Cursor 真的这么神吗？', time: '2026-04-01' },
+      { author: '程序员老王', text: '@编程新手 是的，我现在 70% 的代码都是 AI 写的', time: '2026-04-01' },
+    ],
+    createdAt: '2026-03-10',
+  },
+  {
+    id: 5,
+    title: 'PPT 定制服务，副业月入 4000+',
+    category: '设计服务',
+    model: '电商销售',
+    income: '3000-5000',
+    difficulty: '入门级',
+    author: 'PPT小能手',
+    authorInitial: 'P',
+    avatarColor: '#EC4899',
+    desc: '在闲鱼和淘宝接 PPT 定制单，帮人做商业计划书、工作汇报、演讲PPT。利用模板+定制化服务。',
+    content: `**怎么开始的**
+上班时经常做 PPT，被同事夸做得好，就试着在闲鱼上接单了。
+
+**工具准备**
+- WPS 会员（模板库很全）
+- PPT 素材网站会员
+- 部分需要 Photoshop 处理图片
+
+**定价参考**
+- 简单模板套用：50-100 元/页
+- 定制设计：100-200 元/页
+- 成品包：500-2000 元/套
+
+**获客渠道**
+- 闲鱼（主要）
+- 淘宝店铺
+- 朋友介绍
+
+**经验技巧**
+- 前 10 单可以低价或免费，积累好评
+- 沟通时多问客户需求，避免返工
+- 建立自己的模板库，提高效率
+
+**收入情况**
+- 兼职做，每周 5-8 单
+- 月收入 4000-6000 元
+- 比主业工资还高 😄`,
+    suitable: '有审美感者',
+    cost: 'WPS会员 89元/年',
+    likes: 98,
+    likedByUser: false,
+    views: 760,
+    comments: [],
+    createdAt: '2026-04-01',
+  },
+  {
+    id: 6,
+    title: '小红书 AI 绘本账号，3 个月涨粉 5 万',
+    category: '数字营销',
+    model: '广告变现',
+    income: '3000-5000',
+    difficulty: '入门级',
+    author: '绘本妈妈',
+    authorInitial: '绘',
+    avatarColor: '#F97316',
+    desc: '用 AI 工具生成原创绘本内容，在小红书分享育儿绘本和亲子阅读方法，快速涨粉并变现。',
+    content: `**灵感来源**
+家里有 3 岁宝宝，每天给她讲故事，就想着能不能分享出去。
+
+**AI 工具使用**
+- Midjourney / 即梦：生成绘本插画
+- Kimi：生成故事文案
+- 稿定设计：排版
+
+**内容方向**
+1. AI 原创绘本故事
+2. 亲子阅读方法
+3. 绘本书单推荐
+
+**涨粉过程**
+- 第 1 个月：积累内容，500 粉
+- 第 2 个月：出现爆款，1.5 万粉
+- 第 3 个月：5 万粉，接广告
+
+**变现方式**
+- 绘本/育儿产品广告
+- 绘本代理分销
+- 付费社群（绘本共读群）
+
+**月收入**
+- 广告：2000-4000 元
+- 分销：1000-2000 元
+- 合计：3000-6000 元`,
+    suitable: '宝爸宝妈、喜欢绘本者',
+    cost: 'AI 工具约 200 元/月',
+    likes: 267,
+    likedByUser: false,
+    views: 4100,
+    comments: [
+      { author: '两宝妈妈', text: '太棒了！我也想试试', time: '2026-04-02' },
+      { author: '绘本妈妈', text: '@两宝妈妈 加油！选好细分方向很重要', time: '2026-04-03' },
+    ],
+    createdAt: '2026-03-18',
+  },
+];
+
+// ========== 数据初始化 ==========
+function getData() {
+  const data = localStorage.getItem('yiren_data');
+  if (data) return JSON.parse(data);
+  const initial = {
+    projects: SAMPLE_PROJECTS,
+    user: null,
+    currentUserName: '热心网友' + Math.floor(Math.random() * 1000),
+  };
+  localStorage.setItem('yiren_data', JSON.stringify(initial));
+  return initial;
+}
+
+function saveData(data) {
+  localStorage.setItem('yiren_data', JSON.stringify(data));
+}
+
+function getAvatarColor(name) {
+  const colors = ['#4F46E5', '#F59E0B', '#10B981', '#8B5CF6', '#EC4899', '#F97316', '#06B6D4', '#84CC16'];
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  return colors[Math.abs(hash) % colors.length];
+}
+
+function formatTime(dateStr) {
+  const date = new Date(dateStr);
+  const now = new Date();
+  const diff = Math.floor((now - date) / 1000);
+  if (diff < 60) return '刚刚';
+  if (diff < 3600) return Math.floor(diff / 60) + '分钟前';
+  if (diff < 86400) return Math.floor(diff / 3600) + '小时前';
+  if (diff < 2592000) return Math.floor(diff / 86400) + '天前';
+  return dateStr;
+}
+
+function getTodayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+// ========== 页面导航 ==========
+let currentPage = 'home';
+let currentProjectId = null;
+
+function navigate(page, projectId = null) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+  currentPage = page;
+  currentProjectId = projectId;
+
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) pageEl.classList.add('active');
+
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+
+  if (page === 'projects') renderProjects();
+  if (page === 'home') renderHome();
+  if (page === 'detail' && projectId) renderDetail(projectId);
+  if (page === 'publish') {
+    fillCategoryOptions();
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function showPublish() {
+  navigate('publish');
+}
+
+// ========== 首页渲染 ==========
+function renderHome() {
+  const data = getData();
+  updateStats(data);
+
+  // 渲染分类
+  const catGrid = document.getElementById('category-grid');
+  catGrid.innerHTML = CATEGORIES.map(cat => {
+    const count = data.projects.filter(p => p.category === cat.name).length;
+    return `
+      <div class="category-card" onclick="navigateToCategory('${cat.id}', '${cat.name}')">
+        <div class="icon">${cat.icon}</div>
+        <h3>${cat.name}</h3>
+        <p>${cat.desc}</p>
+        <div class="count">${count} 个项目</div>
+      </div>
+    `;
+  }).join('');
+
+  // 渲染热门项目
+  const hotProjects = [...data.projects].sort((a, b) => b.likes - a.likes).slice(0, 6);
+  renderProjectGrid('hot-projects', hotProjects);
+}
+
+function navigateToCategory(catId, catName) {
+  navigate('projects');
+  setTimeout(() => {
+    const sel = document.getElementById('category-filter');
+    sel.value = catName;
+    filterProjects();
+  }, 50);
+}
+
+function updateStats(data) {
+  const uniqueAuthors = new Set(data.projects.map(p => p.author)).size;
+  const totalComments = data.projects.reduce((sum, p) => sum + (p.comments ? p.comments.length : 0), 0);
+  document.getElementById('stat-projects').textContent = data.projects.length;
+  document.getElementById('stat-users').textContent = uniqueAuthors + 128;
+  document.getElementById('stat-comments').textContent = totalComments + 342;
+}
+
+// ========== 项目列表 ==========
+function fillCategoryOptions() {
+  const sel = document.getElementById('p-category');
+  if (sel.options.length <= 1) {
+    CATEGORIES.forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat.name;
+      opt.textContent = cat.name;
+      sel.appendChild(opt);
+    });
+  }
+
+  const filterSel = document.getElementById('category-filter');
+  if (filterSel.options.length <= 1) {
+    CATEGORIES.forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat.name;
+      opt.textContent = cat.icon + ' ' + cat.name;
+      filterSel.appendChild(opt);
+    });
+  }
+}
+
+function filterProjects() {
+  const keyword = document.getElementById('search-input').value.toLowerCase();
+  const category = document.getElementById('category-filter').value;
+  const sort = document.getElementById('sort-filter').value;
+
+  const data = getData();
+  let projects = [...data.projects];
+
+  if (keyword) projects = projects.filter(p =>
+    p.title.toLowerCase().includes(keyword) ||
+    p.desc.toLowerCase().includes(keyword)
+  );
+  if (category) projects = projects.filter(p => p.category === category);
+
+  if (sort === 'newest') projects.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  else if (sort === 'likes') projects.sort((a, b) => b.likes - a.likes);
+  else if (sort === 'comments') projects.sort((a, b) => (b.comments?.length || 0) - (a.comments?.length || 0));
+
+  renderProjectGrid('projects-list', projects);
+}
+
+function renderProjects() {
+  fillCategoryOptions();
+  filterProjects();
+}
+
+function renderProjectGrid(containerId, projects) {
+  const container = document.getElementById(containerId);
+  if (!projects || projects.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="icon">🔍</div>
+        <h3>暂无项目</h3>
+        <p>成为第一个发布项目的人！</p>
+        <button class="btn btn-primary" onclick="navigate('publish')">发布项目</button>
+      </div>
+    `;
+    return;
+  }
+  container.innerHTML = projects.map(p => `
+    <div class="project-card" onclick="navigate('detail', ${p.id}); return false;">
+      <div>
+        <span class="tag tag-model">${p.model}</span>
+        <span class="tag tag-difficulty">${p.difficulty}</span>
+        <span class="tag tag-income">${p.income}</span>
+      </div>
+      <h3>${p.title}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="project-meta">
+        <div class="project-author">
+          <div class="avatar" style="background:${p.avatarColor || getAvatarColor(p.author)};width:28px;height:28px;font-size:12px">${p.authorInitial || p.author[0]}</div>
+          <span>${p.author}</span>
+        </div>
+        <div class="project-actions">
+          <button class="action-btn ${p.likedByUser ? 'liked' : ''}" onclick="event.stopPropagation(); event.preventDefault(); quickLike(${p.id})">
+            <span>❤️</span> <span>${p.likes}</span>
+          </button>
+          <button class="action-btn" onclick="event.stopPropagation(); event.preventDefault(); navigate('detail', ${p.id})">
+            💬 <span>${p.comments ? p.comments.length : 0}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function quickLike(id) {
+  const data = getData();
+  const project = data.projects.find(p => p.id === id);
+  if (!project) return;
+  if (!project.likedByUser) {
+    project.likes++;
+    project.likedByUser = true;
+    saveData(data);
+    showToast('已点赞！❤️', 'success');
+    renderProjects();
+  }
+}
+
+// ========== 项目详情 ==========
+function renderDetail(id) {
+  const data = getData();
+  const project = data.projects.find(p => p.id === id);
+  if (!project) { navigate('projects'); return; }
+
+  document.getElementById('detail-tags').innerHTML = `
+    <span class="tag tag-model">${project.model}</span>
+    <span class="tag tag-difficulty">${project.difficulty}</span>
+    <span class="tag tag-income">${project.income}</span>
+    <span class="tag" style="background:#F1F5F9;color:var(--text-light)">${project.category}</span>
+  `;
+  document.getElementById('detail-title').textContent = project.title;
+
+  document.getElementById('detail-meta').innerHTML = `
+    <span>👤 ${project.author}</span>
+    <span>📅 ${project.createdAt}</span>
+    <span>👁️ ${project.views} 阅读</span>
+  `;
+
+  // 渲染内容
+  const sections = project.content.split('\n\n');
+  let mainHtml = '';
+  sections.forEach(sec => {
+    if (sec.startsWith('**') && sec.endsWith('**')) {
+      mainHtml += `<h2>${sec.slice(2, -2)}</h2>`;
+    } else if (sec.startsWith('- ')) {
+      const items = sec.split('\n').map(item => `<li>${item.slice(2)}</li>`).join('');
+      mainHtml += `<ul>${items}</ul>`;
+    } else if (sec.startsWith('1.')) {
+      const items = sec.split('\n').map((item, i) => `<li>${i + 1}. ${item.replace(/^\d+\.\s*/, '')}</li>`).join('');
+      mainHtml += `<ul style="list-style:none;counter-reset:item;">${sec.split('\n').map((item, i) => `<li style:counter-increment:item>${item.replace(/^\d+\.\s*/, (i+1)+'. ')}</li>`).join('')}</ul>`;
+    } else if (sec.startsWith('@')) {
+      mainHtml += `<p style="color:var(--primary);font-weight:600;background:var(--primary-light);padding:12px 16px;border-radius:8px;margin:8px 0;">${sec}</p>`;
+    } else {
+      mainHtml += `<p>${sec.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</p>`;
+    }
+  });
+
+  // 简介单独显示
+  mainHtml = `<h2>项目简介</h2><p class="lead-text">${project.desc}</p>` + mainHtml;
+
+  // 适合人群和成本
+  mainHtml += `<h2>适合人群</h2><p>${project.suitable || '不限'}</p>`;
+  mainHtml += `<h2>投入成本</h2><p>${project.cost || '几乎为零'}</p>`;
+
+  document.getElementById('detail-main').innerHTML = mainHtml;
+
+  // 侧边栏
+  document.getElementById('author-avatar').textContent = project.authorInitial || project.author[0];
+  document.getElementById('author-avatar').style.background = project.avatarColor || getAvatarColor(project.author);
+  document.getElementById('author-name').textContent = project.author;
+  document.getElementById('detail-likes').textContent = project.likes;
+
+  // 点赞按钮状态
+  const likeBtn = document.getElementById('like-btn');
+  if (project.likedByUser) {
+    likeBtn.innerHTML = '❤️ 已点赞';
+    likeBtn.disabled = true;
+  } else {
+    likeBtn.innerHTML = '❤️ 点赞';
+    likeBtn.disabled = false;
+  }
+
+  document.getElementById('detail-info').innerHTML = `
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span style="color:var(--text-light);font-size:14px">分类</span>
+      <span style="font-size:14px;font-weight:600">${project.category}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span style="color:var(--text-light);font-size:14px">盈利模式</span>
+      <span style="font-size:14px;font-weight:600">${project.model}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span style="color:var(--text-light);font-size:14px">预估收入</span>
+      <span style="font-size:14px;font-weight:600">${project.income}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;">
+      <span style="color:var(--text-light);font-size:14px">发布时间</span>
+      <span style="font-size:14px;font-weight:600">${project.createdAt}</span>
+    </div>
+  `;
+
+  // 渲染评论
+  renderComments(project);
+}
+
+function toggleLike() {
+  const data = getData();
+  const project = data.projects.find(p => p.id === currentProjectId);
+  if (!project || project.likedByUser) return;
+
+  project.likes++;
+  project.likedByUser = true;
+  saveData(data);
+
+  const likeBtn = document.getElementById('like-btn');
+  likeBtn.innerHTML = '❤️ 已点赞';
+  likeBtn.disabled = true;
+  document.getElementById('detail-likes').textContent = project.likes;
+
+  showToast('已点赞！感谢支持 ❤️', 'success');
+}
+
+function renderComments(project) {
+  const list = document.getElementById('comment-list');
+  if (!project.comments || project.comments.length === 0) {
+    list.innerHTML = '<div class="no-comment">还没有评论，来发表第一条评论吧 💬</div>';
+    return;
+  }
+  list.innerHTML = project.comments.map(c => `
+    <div class="comment-item">
+      <div class="avatar" style="background:${getAvatarColor(c.author)}">${c.author[0]}</div>
+      <div class="comment-body">
+        <div class="name">${c.author}</div>
+        <div class="time">${c.time || formatTime(new Date().toISOString())}</div>
+        <div class="text">${c.text}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addComment() {
+  const input = document.getElementById('comment-input');
+  const text = input.value.trim();
+  if (!text) { showToast('请输入评论内容', 'error'); return; }
+
+  const data = getData();
+  const project = data.projects.find(p => p.id === currentProjectId);
+  if (!project) return;
+
+  if (!project.comments) project.comments = [];
+  const userName = data.currentUserName;
+  project.comments.push({
+    author: userName,
+    text: text,
+    time: getTodayStr(),
+  });
+
+  saveData(data);
+  input.value = '';
+  renderComments(project);
+  showToast('评论发表成功！', 'success');
+}
+
+// ========== 发布项目 ==========
+function submitProject() {
+  const title = document.getElementById('p-title').value.trim();
+  const category = document.getElementById('p-category').value;
+  const model = document.getElementById('p-model').value;
+  const income = document.getElementById('p-income').value;
+  const difficulty = document.getElementById('p-difficulty').value;
+  const desc = document.getElementById('p-desc').value.trim();
+  const content = document.getElementById('p-content').value.trim();
+  const author = document.getElementById('p-author').value.trim();
+  const suitable = document.getElementById('p-suitable').value.trim();
+  const cost = document.getElementById('p-cost').value.trim();
+
+  if (!title || !category || !model || !desc || !author) {
+    showToast('请填写必填项（带 * 的字段）', 'error');
+    return;
+  }
+
+  const data = getData();
+  const newId = Math.max(...data.projects.map(p => p.id), 0) + 1;
+  const newProject = {
+    id: newId,
+    title,
+    category,
+    model,
+    income,
+    difficulty,
+    author,
+    authorInitial: author[0],
+    avatarColor: getAvatarColor(author),
+    desc,
+    content: content || desc,
+    suitable: suitable || '不限',
+    cost: cost || '几乎为零',
+    likes: 0,
+    likedByUser: false,
+    views: 0,
+    comments: [],
+    createdAt: getTodayStr(),
+  };
+
+  data.projects.unshift(newProject);
+  saveData(data);
+  showToast('项目发布成功！🎉', 'success');
+
+  // 清空表单
+  document.getElementById('p-title').value = '';
+  document.getElementById('p-desc').value = '';
+  document.getElementById('p-content').value = '';
+  document.getElementById('p-author').value = '';
+  document.getElementById('p-contact').value = '';
+  document.getElementById('p-suitable').value = '';
+  document.getElementById('p-cost').value = '';
+
+  setTimeout(() => navigate('detail', newId), 1000);
+}
+
+// ========== Toast ==========
+function showToast(message, type = '') {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// ========== 初始化 ==========
+document.addEventListener('DOMContentLoaded', () => {
+  renderHome();
+});
+</script>
+</body>
+</html>
